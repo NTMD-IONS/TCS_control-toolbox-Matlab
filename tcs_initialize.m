@@ -59,6 +59,7 @@ classdef tcs_initialize < serial_manager
             log_filename = strcat(['log_TCS_initialize_',timestamp,'.txt']);
             user_name = char(java.lang.System.getProperty('user.name'));
             pc_name = char(java.net.InetAddress.getLocalHost().getHostName());
+            matlab_version = version;
             obj.get_battery;
             pause(0.001);
             if isnan(obj.battery_level)
@@ -71,8 +72,8 @@ classdef tcs_initialize < serial_manager
             obj.get_error;
             fidLog = fopen(log_filename,'w');
             fprintf(fidLog,...
-                '# User settings: \n\nDate and time: %s \nUser: %s \nComputer: %s %s \n\nToolbox version: %s\n\n\n# TCS settings: %s \n\nBattery levels: %s \n\nMRI filter level: %s \n',...
-                timestamp, user_name, computer, pc_name, v, obj.test_reset, obj.battery_level, obj.filter_level);
+                '# User settings: \n\nDate and time: %s \nUser: %s \nComputer: %s %s \n\nMATLAB version: %s \n\nToolbox version: %s\n\n\n# TCS settings: %s \n\nBattery levels: %s \n\nMRI filter level: %s \n',...
+                timestamp, user_name, computer, pc_name, matlab_version, v, obj.test_reset, obj.battery_level, obj.filter_level);
             fclose(fidLog);
             disp('Serial communication initialized.')
         end
