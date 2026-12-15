@@ -413,8 +413,23 @@ classdef tcs_initialize < serial_manager
             obj.send(['Om' obj.format_xxxx_string(Tmax*10,3,[100 700])]);
         end
 
+        function set_follow_mode(obj)
+            % obj.set_follow_mode;
+            % Sets the TCS to "follow mode", the probe will remain to the
+            % defined temperature as long as the temperature is not changed.
+            % Use obj.set_stimulation_temperature(zones,T) to change temperature. 
+            obj.send('Od');
+        end
+           
+        function exit_follow_mode(obj)
+            % obj.exit_follow_mode;
+            % Sets the TCS to "normal mode", the probe will go back to the
+            % neutral temperature.
+            obj.send('A');
+        end
+
         function set_stimulation_temperature(obj, zones, T)
-            % obj.set_stimulation_temperature(T);
+            % obj.set_stimulation_temperature(zones,T);
             % Sets only the stimulation / target temperature between
             % [10 - 70] °C.
             obj.set_profile_zones(00000);
