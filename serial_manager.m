@@ -13,7 +13,7 @@
 
 classdef serial_manager < handle
     properties
-        verbosity = 0; % can take 2 levels 0: no output, 1: output
+        verbosity = 1; % can take 2 levels 0: no output, 1: output
         portName = "";
         baudRate = 115200;
         port = "";
