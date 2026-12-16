@@ -506,8 +506,8 @@ classdef tcs_initialize < serial_manager
             % feedback_state is true.
             % WARNING! before setting the stimulation profile, activate the
             % zones from which the profile should be delivered using:
-            % obj.set_zones_profile(zones); if a different profile has to
-            % be delivered on different zones, call again obj.set_zones_profile(zones);
+            % obj.set_profile_zones(zones); if a different profile has to
+            % be delivered on different zones, call again obj.set_profile_zones(zones);
             % and specify the new zones and keep the previous zonesactivated (to "1").
 
             % (delay + safety margin of 50 ms to wait before asking for feedback)
